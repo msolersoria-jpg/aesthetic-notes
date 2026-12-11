@@ -5,31 +5,17 @@ const proyectos = todos.filter((p) => p.portadaHome);
 import { site } from '../data/site.js';
 import Formulario from '../components/Formulario.astro';
 
+// Tres formas de trabajar, claras y con precio
 const servicios = [
-  {
-    t: 'Asesoría & Personal Shopper',
-    d: 'Te ayudo a elegir y comprar los textiles y la decoración que tu casa necesita, con criterio y sin errores caros.',
-    url: '/asesoria-personal-shopper/',
-    modalidades: [
-      ['Online · Tu lista', 'desde 150 €'],
-      ['De compras juntas', 'desde 190 €'],
-      ['Lo hago yo', 'desde 290 €'],
-    ],
-  },
-  {
-    t: 'Decoración de tu casa',
-    d: 'Decoración de interiores sin obras: muebles, textiles, color y piezas para que tu casa se parezca a ti.',
-  },
-  {
-    t: 'Estilismo para marcas',
-    d: 'Estilismo para marcas de mobiliario, decoración y textil hogar: catálogos, web y redes.',
-  },
+  ['Online', 'Me mandas fotos y medidas. Te doy tu lista de compra con enlaces.', '150 €', 'Toda España'],
+  ['De compras juntas', 'Vamos de tiendas juntas y eliges con seguridad.', '190 €', 'Provincia de Barcelona'],
+  ['Lo hago yo', 'Compro, recibo y coloco todo. Tú solo abres la puerta.', '290 €', 'Provincia de Barcelona'],
 ];
 
 const pasos = [
-  ['Escuchar', 'Me cuentas cómo vives tu casa, qué te sobra y qué echas de menos. Todo empieza aquí.'],
-  ['Proponer', 'Te preparo una paleta y una selección de piezas a medida, aprovechando lo que ya tienes.'],
-  ['Transformar', 'Lo llevamos a tu espacio, pieza a pieza, hasta que cada cosa tenga un motivo para estar.'],
+  ['Escuchar', 'Me cuentas qué quieres cambiar.'],
+  ['Proponer', 'Te preparo la paleta y la lista de piezas.'],
+  ['Transformar', 'Tu casa, lista para disfrutarla.'],
 ];
 
 // Tres fotos con enlace, bajo el titular
@@ -55,7 +41,7 @@ const whatsappUrl = site.whatsapp
     <section class="lema">
       <p class="eyebrow">Decoradora y estilista de interiores en Barcelona</p>
       <h1>Tu casa, en su mejor versión<br /><em>sin obras</em></h1>
-      <p class="sub">Asesoría de decoración y personal shopper: online para toda España o en persona en la provincia de Barcelona.</p>
+      <p class="sub">Te ayudo a elegir qué comprar para tu casa. Online o en persona en Barcelona.</p>
       <p class="precio-hero">Asesoría online desde 150 € por estancia · Primera llamada gratis</p>
       <div class="acciones">
         {site.llamada ? <a class="boton lleno" href={site.llamada} target="_blank" rel="noopener">Primera llamada gratuita</a> : <a class="boton lleno" href="#contacto">Contacto</a>}
@@ -76,9 +62,8 @@ const whatsappUrl = site.whatsapp
     <section class="banda">
       <div class="banda-texto">
         <h2>Decoración de interiores sin obras en Barcelona</h2>
-        <p>Creo interiores coherentes y con carácter, donde cada pieza tiene un motivo para estar.</p>
-        <p>Trabajo con lo que ya tienes: textiles, color, luz y las piezas justas para que tu casa se parezca a ti. Sin obras, sin errores caros y con una lista clara de lo que necesitas.</p>
-        <p>Diez años en decoración y estilismo de espacios, y quince antes en el sector textil. Por eso miro el detalle: el tejido, la textura y la luz.</p>
+        <p>Partimos de lo que ya tienes y sumamos solo lo justo: textiles, color, luz y algunas piezas.</p>
+        <p>Sin obras y sin compras equivocadas.</p>
         <a class="boton lleno" href="#proyectos">Ver proyectos</a>
       </div>
       <figure class="banda-foto">
@@ -108,22 +93,20 @@ const whatsappUrl = site.whatsapp
 
     <section id="servicios" class="servicios">
       <h2 class="titulo-centro">Servicios</h2>
-      <ol class="indice">
-        {servicios.map((sv) => (
+      <ol class="planes">
+        {servicios.map(([t, d, precio, donde]) => (
           <li>
-            <h3>{sv.url ? <a href={sv.url}>{sv.t}</a> : sv.t}</h3>
-            <div class="sv-texto">
-              <p>{sv.d}</p>
-              {sv.modalidades && (
-                <ul class="modalidades">
-                  {sv.modalidades.map(([m, pr]) => <li><span>{m}</span><span class="pr">{pr}</span></li>)}
-                </ul>
-              )}
-              {sv.url && <a class="enlace mas" href={sv.url}>Ver modalidades y precios</a>}
-            </div>
+            <h3>{t}</h3>
+            <p class="plan-precio"><span>desde</span> {precio}</p>
+            <p>{d}</p>
+            <p class="plan-donde">{donde}</p>
           </li>
         ))}
       </ol>
+      <div class="planes-pie">
+        <a class="boton lleno" href="/asesoria-personal-shopper/">Ver qué incluye cada una</a>
+        <p>¿Decoración de toda la casa o estilismo para tu marca? <a class="enlace" href="#contacto">Escríbeme</a></p>
+      </div>
     </section>
 
     <section class="proceso">
@@ -145,8 +128,7 @@ const whatsappUrl = site.whatsapp
       </figure>
       <div class="sobre-caja">
         <h2>Hola, soy Marta</h2>
-        <p>Diez años en decoración y estilismo de espacios, y quince antes en el sector textil.</p>
-        <p>Por eso miro el detalle: el tejido, la textura y la luz. Cada proyecto empieza escuchando cómo vives tu casa, y termina cuando cada cosa tiene un motivo para estar.</p>
+        <p>Diez años decorando casas y quince antes en el sector textil. Por eso me fijo en el tejido, la textura y la luz.</p>
         <p>Trabajo en la provincia de Barcelona y online para toda España.</p>
       </div>
     </section>
@@ -172,7 +154,7 @@ const whatsappUrl = site.whatsapp
       <div class="guia-texto">
         <p class="eyebrow">Guía gratuita</p>
         <h2>Tu casa de revista,<br /><em>sin obras</em></h2>
-        <p>Las doce claves que se repiten en las casas que más nos gustan, con medidas y trucos para aplicarlas este fin de semana. Te la envío gratis a tu email.</p>
+        <p>12 claves para cambiar tu casa este fin de semana. Gratis en tu email.</p>
         <a class="boton lleno" href="/guia/">Descargar la guía</a>
       </div>
     </section>
@@ -254,16 +236,15 @@ const whatsappUrl = site.whatsapp
 
   /* Servicios */
   .servicios { max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter) clamp(5rem, 10vw, 8rem); }
-  .indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
-  .indice > li { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: baseline; padding: 2rem 0; border-bottom: 1px solid var(--linea); }
-  .indice h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); color: var(--verde); }
-  .indice h3 a { text-decoration: none; }
-  .indice h3 a:hover { color: var(--salvia); }
-  .indice p { margin: 0; color: var(--tinta-suave); }
-  .modalidades { list-style: none; margin: 1.1rem 0 1.3rem; padding: 0; max-width: 30rem; }
-  .modalidades li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--linea); font-family: var(--serif); font-size: 1.15rem; }
-  .modalidades .pr { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-suave); }
-  .mas { display: table; margin-top: 0.9rem; color: var(--verde); }
+  .planes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2rem); }
+  .planes li { border: 1px solid var(--linea); padding: clamp(1.8rem, 3vw, 2.6rem) clamp(1.4rem, 2.5vw, 2rem); text-align: center; }
+  .planes h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); color: var(--verde); }
+  .plan-precio { margin: 0.6rem 0 1.1rem; font-family: var(--serif); font-size: 2rem; color: var(--tinta); }
+  .plan-precio span { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-suave); }
+  .planes p { margin: 0; color: var(--tinta-suave); }
+  .planes .plan-donde { margin-top: 1.1rem; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--salvia); }
+  .planes-pie { margin-top: clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
+  .planes-pie p { margin: 1.6rem 0 0; color: var(--tinta-suave); }
 
   /* Proceso */
   .proceso { background: var(--papel); padding: clamp(4.5rem, 9vw, 7rem) var(--gutter); text-align: center; }
@@ -319,7 +300,7 @@ const whatsappUrl = site.whatsapp
     .accesos { grid-template-columns: 1fr; }
     .accesos a { aspect-ratio: 16 / 9; }
     .rejilla, .opiniones-rejilla, .proceso ol, .guia-banda { grid-template-columns: 1fr; }
-    .indice > li { grid-template-columns: 1fr; gap: 0.8rem; }
+    .planes { grid-template-columns: 1fr; }
     .guia-portada img { max-width: 240px; margin: 0 auto; }
   }
 </style>
