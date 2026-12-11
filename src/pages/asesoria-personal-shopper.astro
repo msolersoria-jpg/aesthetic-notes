@@ -110,7 +110,6 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
     <section id="modalidades" class="modalidades">
       <div class="seccion-cab">
         <h2>Tres formas de trabajar juntas</h2>
-        <span class="contador">03</span>
       </div>
       <div class="rejilla">
         {modalidades.map((m) => (
@@ -143,7 +142,6 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
     <section class="preguntas">
       <div class="seccion-cab">
         <h2>Preguntas frecuentes</h2>
-        <span class="contador">{String(preguntas.length).padStart(2, '0')}</span>
       </div>
       {preguntas.map(([q, a]) => (
         <details>
@@ -217,16 +215,8 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
     line-height: 2;
   }
 
-  .seccion-cab {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding-bottom: 1.2rem;
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--tinta);
-  }
-  .contador { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--tinta-suave); }
+  .seccion-cab { text-align: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .seccion-cab h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; font-weight: 400; color: var(--verde); }
 
   .modalidades { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) clamp(5rem, 11vw, 8rem); }
   .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2rem); }

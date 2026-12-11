@@ -242,7 +242,7 @@ const whatsappUrl = site.whatsapp
   .proceso p { margin: 0 auto; color: var(--tinta-suave); max-width: 30ch; }
 
   /* Sobre mí: foto y caja superpuesta */
-  .sobre { position: relative; display: grid; grid-template-columns: 0.8fr 1.2fr; align-items: center; max-width: 1200px; margin: 0 auto; padding: clamp(5rem, 10vw, 8rem) var(--gutter); }
+  .sobre { position: relative; display: grid; grid-template-columns: 0.5fr 1.2fr; align-items: center; max-width: 1050px; margin: 0 auto; padding: clamp(5rem, 10vw, 8rem) var(--gutter); }
   .sobre-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   .sobre-caja { margin-left: -12%; position: relative; background: var(--papel); padding: clamp(2rem, 4vw, 3.5rem); }
   .sobre-caja h2 { margin-bottom: 1.4rem; }
@@ -281,7 +281,8 @@ const whatsappUrl = site.whatsapp
     .banda-foto { order: -1; }
     .banda-foto img { aspect-ratio: 4 / 3; }
     .sobre-caja { margin: -3rem 1.2rem 0; }
-    .sobre-foto img { aspect-ratio: 1; }
+    .sobre-foto { width: min(70%, 280px); margin: 0 auto; }
+    .sobre-foto img { aspect-ratio: 4 / 5; }
   }
   @media (max-width: 760px) {
     .portada img { height: 62vh; }
