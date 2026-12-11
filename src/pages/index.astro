@@ -32,16 +32,8 @@ const pasos = [
   ['Transformar', 'Lo llevamos a tu espacio, pieza a pieza, hasta que cada cosa tenga un motivo para estar.'],
 ];
 
-// Opiniones reales de Google (copiadas de la ficha, dic 2026).
-const opiniones = {
-  total: 8,
-  lista: [
-    ['Llevaba meses mirando cosas sin decidirme. Marta entendió enseguida mi estilo y me dio una lista clara, con enlaces y precios. Se acabaron las dudas.', 'Eva R.', 'Asesoría online'],
-    ['Quería renovar el salón sin obras ni grandes gastos. Con textiles nuevos, otra iluminación y recolocando lo que ya tenía, el cambio ha sido enorme. Ahora es el rincón favorito de la casa.', 'Opinión en Google', 'Salón sin obras'],
-    ['Asesoría online impecable: moodboard precioso, lista clarísima y un trato especialmente cercano.', 'Anna M.', 'Asesoría online'],
-    ['Gusto exquisito, cercana y muy resolutiva. 100 % recomendable.', 'Angels R.', ''],
-  ],
-};
+// Opiniones reales de Google: se editan en src/data/opiniones.js
+import { opiniones } from '../data/opiniones.js';
 
 const whatsappUrl = site.whatsapp
   ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola Marta, me gustaría hablarte de mi casa.')}`
