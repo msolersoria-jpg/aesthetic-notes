@@ -36,10 +36,8 @@ export const site = {
 
 // Servicios que aparecen en el desplegable del formulario.
 export const opcionesServicio = [
-  ['decoracion', 'Decoración de mi casa'],
-  ['online', 'Asesoría online · Tu lista'],
-  ['compras', 'Personal shopper · De compras juntas'],
-  ['lo-hago-yo', 'Personal shopper · Lo hago yo'],
-  ['marcas', 'Estilismo para marcas'],
-  ['otro', 'Otra cosa'],
+  ['online', 'Online · desde 150 €'],
+  ['compras', 'De compras juntas · desde 190 €'],
+  ['lo-hago-yo', 'Lo hago yo · desde 290 €'],
+  ['otro', 'Otra consulta'],
 ];
