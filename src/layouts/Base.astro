@@ -82,7 +82,7 @@ const negocio = {
       <nav class="menu" aria-label="Principal">
         <a href="/" class:list={[{ activo: Astro.url.pathname === '/' }]}>Inicio</a>
         <a href="/#proyectos" class:list={[{ activo: Astro.url.pathname.startsWith('/proyectos') }]}>Proyectos</a>
-        <a href="/asesoria-personal-shopper/" class:list={[{ activo: Astro.url.pathname.startsWith('/asesoria') }]}>Asesoría online</a>
+        <a href="/#servicios" class:list={[{ activo: Astro.url.pathname.startsWith('/asesoria') }]}>Servicios</a>
         <a href="/#sobre">Sobre mí</a>
         <a href="/#contacto" class="cta">Contacto</a>
       </nav>
