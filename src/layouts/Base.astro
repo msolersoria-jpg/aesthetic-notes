@@ -84,7 +84,6 @@ const negocio = {
         <a href="/#proyectos" class:list={[{ activo: Astro.url.pathname.startsWith('/proyectos') }]}>Proyectos</a>
         <a href="/asesoria-personal-shopper/" class:list={[{ activo: Astro.url.pathname.startsWith('/asesoria') }]}>Asesoría online</a>
         <a href="/#sobre">Sobre mí</a>
-        <a href="/guia/" class:list={[{ activo: Astro.url.pathname.startsWith('/guia') }]}>Guía gratuita</a>
         <a href="/#contacto" class="cta">Contacto</a>
       </nav>
     </header>
@@ -101,7 +100,6 @@ const negocio = {
         <span>Decoración y estilismo de interiores · {site.zona}</span>
         <span class="pie-links">
           <a href="/asesoria-personal-shopper/">Asesoría online</a>
-          <a href="/guia/">Guía gratuita</a>
           <a href="/privacidad/">Privacidad</a>
           <a href={site.instagram} target="_blank" rel="noopener">Instagram — @aestheticnotesandco</a>
         </span>
@@ -263,7 +261,7 @@ const negocio = {
     .top .marca { font-size: 1.05rem; letter-spacing: 0.22em; }
     .menu { gap: 0.3rem 1.1rem; }
     .menu a { font-size: 0.68rem; }
-    .menu a[href="/"], .menu a[href="/guia/"] { display: none; }
+    .menu a[href="/"] { display: none; }
     .pie-linea { justify-content: center; text-align: center; }
     .marca-pie { display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; font-size: 1.15rem; letter-spacing: 0.18em; }
     .marca-pie span { letter-spacing: 0.3em; }
