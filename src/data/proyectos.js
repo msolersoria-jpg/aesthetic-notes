@@ -10,6 +10,23 @@ const f = (slug, nums) => nums.map((n) => `/proyectos/${slug}/${slug}-${String(n
 
 export const proyectos = [
   {
+    slug: 'piso-luminoso-blanco-madera-azul-marino',
+    portada: '/proyectos/mt/mt-02.webp',
+    foco: 'center center',
+    titulo: 'Blanco que respira',
+    resumen: 'Techos curvos, parquet de madera y mucha luz. Blancos, lino y madera natural, con un dormitorio de veleros en azul marino.',
+    texto:
+      'Un piso luminoso con techos curvos y parquet de madera. Lo vestimos con blancos, lino y madera natural, sumamos negro en pequeñas dosis para dar estructura y reservamos el color para un dormitorio con papel de veleros en azul marino.',
+    paleta: [
+      ['Blanco cálido', '#F5F1EB'],
+      ['Lino', '#DED3C3'],
+      ['Madera natural', '#B9814F'],
+      ['Azul marino', '#2E3646'],
+      ['Negro', '#1C1C1C'],
+    ],
+    fotos: f('mt', [2, 1, 4, 7, 5, 15]),
+  },
+  {
     slug: 'salon-obra-nueva-marmol-terciopelo',
     portadaHome: '/proyectos/portadas/portada-va.webp',
     portada: '/proyectos/va/va-05.webp',
