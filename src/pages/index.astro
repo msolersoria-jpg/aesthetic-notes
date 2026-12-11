@@ -32,6 +32,17 @@ const pasos = [
   ['Transformar', 'Lo llevamos a tu espacio, pieza a pieza, hasta que cada cosa tenga un motivo para estar.'],
 ];
 
+// Opiniones reales de Google (copiadas de la ficha, dic 2026).
+const opiniones = {
+  total: 8,
+  lista: [
+    ['Llevaba meses mirando cosas sin decidirme. Marta entendió enseguida mi estilo y me dio una lista clara, con enlaces y precios. Se acabaron las dudas.', 'Eva R.', 'Asesoría online'],
+    ['Quería renovar el salón sin obras ni grandes gastos. Con textiles nuevos, otra iluminación y recolocando lo que ya tenía, el cambio ha sido enorme. Ahora es el rincón favorito de la casa.', 'Opinión en Google', 'Salón sin obras'],
+    ['Asesoría online impecable: moodboard precioso, lista clarísima y un trato especialmente cercano.', 'Anna M.', 'Asesoría online'],
+    ['Gusto exquisito, cercana y muy resolutiva. 100 % recomendable.', 'Angels R.', ''],
+  ],
+};
+
 const whatsappUrl = site.whatsapp
   ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola Marta, me gustaría hablarte de mi casa.')}`
   : '';
@@ -44,15 +55,17 @@ const whatsappUrl = site.whatsapp
           <span class="eyebrow">Nº 01 — Decoradora y estilista de interiores en Barcelona</span>
           Tu casa,<br /><em>en su mejor versión</em>
         </h1>
-        <p class="sub">Asesoría de decoración y personal shopper, sin obras: online o en Barcelona, el Vallès y el Maresme.</p>
+        <p class="sub">Asesoría de decoración y personal shopper, sin obras: online para toda España o en persona en la provincia de Barcelona.</p>
+        <p class="precio-hero">Asesoría online desde 150 € por estancia · Primera llamada gratis</p>
         <div class="acciones">
           <a class="boton lleno" href="/asesoria-personal-shopper/">Ver la asesoría</a>
           {site.llamada ? <a class="enlace" href={site.llamada} target="_blank" rel="noopener">Primera llamada gratuita</a> : <a class="enlace" href="#proyectos">Ver proyectos</a>}
         </div>
+        <a class="valoracion" href="#opiniones"><span class="estrellas" aria-hidden="true">★★★★★</span> 5,0 en Google · {opiniones.total} opiniones</a>
       </div>
       <figure class="hero-foto">
-        <img src="/portada-home.webp" alt="Jarrones de cerámica texturizada con eucalipto y un libro abierto, con el salón luminoso al fondo" width="1000" height="1493" fetchpriority="high" />
-        <figcaption>Estilismo de salón</figcaption>
+        <img src="/proyectos/vp/vp-07.webp" alt="Salón luminoso con sofá de lino crudo, mesa de roble y una palmera junto a la ventana" width="1400" height="1800" fetchpriority="high" />
+        <figcaption>Proyecto Luz de lino</figcaption>
       </figure>
     </section>
 
@@ -85,6 +98,22 @@ const whatsappUrl = site.whatsapp
           </a>
         ))}
       </div>
+    </section>
+
+    <section id="opiniones" class="opiniones">
+      <div class="seccion-cab">
+        <h2>Lo que dicen</h2>
+        <span class="contador">5,0 ★</span>
+      </div>
+      <div class="opiniones-rejilla">
+        {opiniones.lista.map(([texto, nombre, servicio]) => (
+          <figure class="opinion">
+            <blockquote>«{texto}»</blockquote>
+            <figcaption>{nombre}{servicio && <span> · {servicio}</span>}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {site.google && <a class="enlace" href={site.google} target="_blank" rel="noopener">Ver las {opiniones.total} opiniones en Google</a>}
     </section>
 
     <section id="servicios" class="servicios">
@@ -155,7 +184,7 @@ const whatsappUrl = site.whatsapp
       <p class="eyebrow">Contacto</p>
       <h2>¿Hablamos de <em>tu casa</em>?</h2>
       <p class="contacto-sub">Cuéntame qué espacio quieres cambiar y lo imaginamos juntas.</p>
-      <p class="zonas-linea">Barcelona · Vallès · Maresme · Online</p>
+      <p class="zonas-linea">{site.zona}</p>
       {site.llamada && (
         <p class="llamada">¿Prefieres hablarlo? <a class="enlace" href={site.llamada} target="_blank" rel="noopener">Primera llamada gratuita · 20 min</a></p>
       )}
@@ -210,6 +239,17 @@ const whatsappUrl = site.whatsapp
     color: var(--tinta-suave);
   }
   .hero-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 45%; }
+  .sub { margin-bottom: 1.2rem; }
+  .precio-hero { margin: 0 0 2.2rem; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tinta); }
+  .valoracion { display: inline-block; margin-top: 1.8rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-suave); text-decoration: none; }
+  .valoracion:hover { color: var(--tinta); }
+  .estrellas { color: var(--tinta); letter-spacing: 0.1em; margin-right: 0.4rem; }
+
+  /* Opiniones */
+  .opiniones { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) clamp(5rem, 11vw, 9rem); }
+  .opiniones-rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem); margin-bottom: 3rem; }
+  .opinion blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.25rem, 1.9vw, 1.55rem); line-height: 1.45; }
+  .opinion figcaption span { text-transform: none; letter-spacing: 0.06em; }
 
   /* Cita */
   .intro {
@@ -345,7 +385,7 @@ const whatsappUrl = site.whatsapp
     .hero-foto img { aspect-ratio: 4 / 3; object-position: center 70%; }
   }
   @media (max-width: 760px) {
-    .rejilla { grid-template-columns: 1fr; }
+    .rejilla, .opiniones-rejilla { grid-template-columns: 1fr; }
     .sobre, .guia-banda { grid-template-columns: 1fr; }
     .guia-portada img { max-width: 240px; margin: 0 auto; }
     .indice li { grid-template-columns: 2.5rem 1fr; }

@@ -24,7 +24,7 @@ const modalidades = [
     precio: '190 €',
     nota: 'IVA incluido',
     d: 'Preparo la lista de antemano y pasamos una mañana de tiendas juntas: tocamos los tejidos, comparamos tamaños y compras con la seguridad de acertar.',
-    donde: 'Barcelona, Vallès y Maresme',
+    donde: 'Provincia de Barcelona',
     foto: '/asesoria/compras.webp',
     alt: 'Estantería de madera con cerámicas artesanas en tonos arena',
   },
@@ -36,7 +36,7 @@ const modalidades = [
     precio: '290 €',
     nota: 'por estancia, o el 15 % de la compra · IVA incluido',
     d: 'Compro por ti, lo recibo y lo coloco en tu casa, con el estilismo final incluido. Tú solo abres la puerta.',
-    donde: 'Barcelona, Vallès y Maresme',
+    donde: 'Provincia de Barcelona',
     foto: '/asesoria/lo-hago-yo.webp',
     alt: 'Dormitorio luminoso con cortina translúcida, lino y madera clara',
   },
@@ -54,7 +54,7 @@ const preguntas = [
   ['¿Qué incluye exactamente?', 'Textiles y decoración: cortinas, ropa de cama, cojines, plaids, alfombras, cerámica, iluminación y arte. No incluye obras ni mobiliario a medida; para eso está el servicio de decoración.'],
   ['¿Los productos van incluidos en el precio?', 'No. El precio es el de mi trabajo, con IVA incluido. Los productos los pagas tú directamente en cada tienda, o yo por ti en la modalidad «Lo hago yo».'],
   ['¿En qué tiendas compramos?', 'En las que encajen con tu casa y tu presupuesto. No trabajo para ninguna marca: por eso la lista incluye opciones en dos o tres niveles de precio.'],
-  ['¿Funciona igual online?', 'Sí. Con buenas fotos, medidas y una videollamada puedo ayudarte estés donde estés. Si estás en Barcelona, el Vallès o el Maresme, también podemos vernos en persona.'],
+  ['¿Funciona igual online?', 'Sí. Con buenas fotos, medidas y una videollamada puedo ayudarte estés donde estés. Si estás en la provincia de Barcelona, también podemos vernos en persona.'],
 ];
 
 const servicio = {
@@ -63,7 +63,7 @@ const servicio = {
   name: 'Asesoría de decoración y Personal Shopper de textiles y decoración',
   serviceType: 'Personal shopper de decoración',
   provider: { '@id': new URL('/#negocio', Astro.site).href },
-  areaServed: ['Barcelona', 'Vallès Occidental', 'Vallès Oriental', 'Maresme', 'España'],
+  areaServed: ['Barcelona', 'Provincia de Barcelona', 'España'],
   offers: modalidades.map((m) => ({
     '@type': 'Offer',
     name: `${m.t} — ${m.sub}`,
@@ -86,7 +86,7 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
 ---
 <Base
   title="Asesoría de decoración online y Personal Shopper | Aesthetic Notes & Co"
-  description="Asesoría de decoración online desde 150 € y personal shopper de textiles y decoración en Barcelona, el Vallès y el Maresme. Moodboard, lista de compra con enlaces y videollamada."
+  description="Asesoría de decoración online desde 150 € y personal shopper de textiles y decoración en la provincia de Barcelona. Moodboard, lista de compra con enlaces y videollamada."
   image="/proyectos/br/br-04.webp"
   schema={[servicio, faq]}
 >
