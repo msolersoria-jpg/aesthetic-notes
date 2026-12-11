@@ -115,10 +115,7 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
       <div class="rejilla">
         {modalidades.map((m) => (
           <article class="modalidad">
-            <div class="foto"><img src={m.foto} alt={m.alt} width="720" height="540" loading="lazy" /></div>
-            <p class="num">{m.n}</p>
             <h3>{m.t}</h3>
-            <p class="subt">{m.sub}</p>
             <p class="precio"><span>desde</span> {m.precio}</p>
             <p class="nota">{m.nota}</p>
             <p class="desc">{m.d}</p>
@@ -232,26 +229,14 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
   .contador { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--tinta-suave); }
 
   .modalidades { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) clamp(5rem, 11vw, 8rem); }
-  .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2.5rem, 4vw, 4rem); }
-  .modalidad { display: flex; flex-direction: column; }
-  .modalidad .foto { aspect-ratio: 4 / 3; max-width: 300px; overflow: hidden; background: var(--arena); margin-bottom: 1.4rem; }
-  .modalidad .foto img { width: 100%; height: 100%; object-fit: cover; }
-  .num { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--tinta-suave); }
-  .modalidad h3 { font-size: clamp(1.9rem, 2.8vw, 2.4rem); font-weight: 300; line-height: 1.1; }
-  .subt { margin: 0.2rem 0 1.2rem; font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--tinta-suave); }
-  .precio {
-    margin: 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--linea);
-    font-family: var(--serif);
-    font-size: 2rem;
-    font-weight: 300;
-  }
-  .precio span { font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--tinta-suave); vertical-align: middle; margin-right: 0.3rem; }
-  .nota { margin: 0 0 1.2rem; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--tinta-suave); }
-  .desc { margin: 0 0 1rem; color: var(--tinta-suave); flex-grow: 1; }
-  .donde { margin: 0 0 1.6rem; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; }
-  .modalidad .enlace { align-self: flex-start; }
+  .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2rem); }
+  .modalidad { display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid var(--linea); padding: clamp(1.8rem, 3vw, 2.6rem) clamp(1.4rem, 2.5vw, 2rem); }
+  .modalidad h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); color: var(--verde); }
+  .precio { margin: 0.6rem 0 0.2rem; font-family: var(--serif); font-size: 2rem; }
+  .precio span { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-suave); }
+  .nota { margin: 0 0 1.1rem; font-size: 0.72rem; color: var(--tinta-suave); }
+  .desc { margin: 0 0 1.1rem; color: var(--tinta-suave); flex-grow: 1; }
+  .donde { margin: 0 0 1.4rem; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--salvia); }
   .aviso { margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--tinta-suave); }
 
   .proceso { background: var(--papel); padding: clamp(4.5rem, 10vw, 7.5rem) var(--gutter); text-align: center; }
@@ -296,7 +281,6 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
     .cabecera { grid-template-columns: 1fr; }
     .cab-foto img { aspect-ratio: 4 / 3; }
     .rejilla { grid-template-columns: 1fr; }
-    .modalidad .foto { aspect-ratio: 4 / 3; }
     .proceso ol { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) {
