@@ -8,6 +8,7 @@ import '@fontsource/jost/300.css';
 import '@fontsource/jost/400.css';
 import '@fontsource/jost/500.css';
 import { site } from '../data/site.js';
+import { ciudades } from '../data/ciudades.js';
 const {
   title = 'Decoradora de interiores y personal shopper en Barcelona | Aesthetic Notes & Co',
   description = 'Decoración de interiores sin obras en la provincia de Barcelona y asesoría de decoración online para toda España desde 150 €. Valoración 5,0 en Google. Primera llamada gratuita.',
@@ -94,6 +95,10 @@ const negocio = {
 
     <footer>
       <a href="/" class="marca-pie">Aesthetic Notes &amp; Co <span>Interior Styling</span></a>
+      <nav class="pie-zonas" aria-label="Zonas">
+        <span>Decoradora en</span>
+        {ciudades.map((c) => <a href={`/decoradora/${c.slug}/`}>{c.nombre}</a>)}
+      </nav>
       <div class="pie-linea">
         <span>Decoración y estilismo de interiores · {site.zona}</span>
         <span class="pie-links">
@@ -236,6 +241,19 @@ const negocio = {
     color: var(--tinta-suave);
   }
   .pie-linea a { text-decoration: none; }
+  .pie-zonas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.4rem;
+    margin-bottom: 1.6rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+  .pie-zonas a { text-decoration: none; color: var(--tinta-suave); }
+  .pie-zonas a:hover { color: var(--tinta); }
   .pie-links { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.8rem; }
 
   @media (max-width: 760px) {
