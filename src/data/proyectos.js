@@ -11,6 +11,7 @@ const f = (slug, nums) => nums.map((n) => `/proyectos/${slug}/${slug}-${String(n
 export const proyectos = [
   {
     slug: 'piso-luminoso-blanco-madera-azul-marino',
+    portadaHome: '/proyectos/portadas/portada-mt.webp',
     portada: '/proyectos/mt/mt-02.webp',
     foco: 'center center',
     titulo: 'Blanco que respira',
