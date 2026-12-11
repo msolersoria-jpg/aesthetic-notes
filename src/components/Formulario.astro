@@ -31,11 +31,7 @@ const gracias = new URL('/gracias/', Astro.site).href;
     </label>
     <label>
       <span>Dónde está tu casa</span>
-      <select name="Zona" required>
-        <option value="" disabled selected>Elige una zona</option>
-        {site.zonas.map((z) => <option>{z.nombre}</option>)}
-        <option>Otra zona</option>
-      </select>
+      <input type="text" name="Población" autocomplete="address-level2" placeholder="Tu población" required />
     </label>
   </div>
 
@@ -113,7 +109,7 @@ const gracias = new URL('/gracias/', Astro.site).href;
     background-repeat: no-repeat;
   }
   textarea { resize: vertical; min-height: 7.5rem; line-height: 1.45; }
-  textarea::placeholder { font-style: italic; color: #a3a19d; font-size: 1.1rem; }
+  input::placeholder, textarea::placeholder { font-style: italic; color: #a3a19d; font-size: 1.1rem; }
   input:focus, select:focus, textarea:focus { border-bottom-color: var(--tinta-suave); }
   .check { grid-template-columns: auto 1fr; align-items: start; gap: 0.8rem; }
   .check input { width: 15px; height: 15px; margin: 0.3rem 0 0; padding: 0; border: 1px solid var(--tinta); appearance: auto; accent-color: var(--tinta); }
