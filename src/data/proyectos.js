@@ -14,7 +14,7 @@ export const proyectos = [
     portadaHome: '/proyectos/portadas/portada-mt.webp',
     portada: '/proyectos/mt/mt-02.webp',
     foco: 'center center',
-    titulo: 'Blanco que respira',
+    titulo: 'Proyecto GM',
     resumen: 'Techos curvos, parquet de madera y mucha luz. Blancos, lino y madera natural, con un dormitorio de veleros en azul marino.',
     texto:
       'Un piso luminoso con techos curvos y parquet de madera. Lo vestimos con blancos, lino y madera natural, sumamos negro en pequeñas dosis para dar estructura y reservamos el color para un dormitorio con papel de veleros en azul marino.',
