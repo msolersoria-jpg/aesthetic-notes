@@ -22,12 +22,14 @@ export const site = {
   titular: 'Marta Soler Soria',
   nif: '47159719J',
 
-  zona: 'Barcelona · Vallès · Maresme · Online',
+  zona: 'Provincia de Barcelona · Online',
   zonas: [
     { nombre: 'Barcelona ciudad', detalle: 'Todos los barrios' },
     { nombre: 'Vallès Occidental', detalle: 'Sabadell, Terrassa, Sant Cugat, Sant Quirze, Castellar, Rubí, Cerdanyola' },
     { nombre: 'Vallès Oriental', detalle: 'Granollers, Mollet, Cardedeu, La Garriga, Sant Celoni' },
     { nombre: 'Maresme', detalle: 'Mataró, Premià, El Masnou, Vilassar, Arenys, Alella' },
+    { nombre: 'Baix Llobregat y Garraf', detalle: "L'Hospitalet, Castelldefels, Sitges, Vilanova, Martorell" },
+    { nombre: 'Resto de la provincia', detalle: 'Badalona, Manresa, Vic, Igualada y alrededores' },
     { nombre: 'Online', detalle: 'Asesoría de decoración a distancia, en toda España' },
   ],
 };
