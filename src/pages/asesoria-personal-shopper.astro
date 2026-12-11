@@ -11,7 +11,7 @@ const modalidades = [
     sub: 'Tu lista',
     precio: '150 €',
     nota: 'por estancia · IVA incluido',
-    d: 'Me mandas fotos y medidas de la estancia. Recibes un moodboard y tu lista de compra con enlaces, en dos o tres niveles de precio, y lo repasamos juntas por videollamada.',
+    d: 'Me mandas fotos y medidas. Te doy tu lista de compra con enlaces y la repasamos por videollamada.',
     donde: 'En toda España',
     foto: '/asesoria/online.webp',
     alt: 'Silla de rejilla y roble con una manta de lino crudo',
@@ -23,7 +23,7 @@ const modalidades = [
     sub: 'Te acompaño',
     precio: '190 €',
     nota: 'IVA incluido',
-    d: 'Preparo la lista de antemano y pasamos una mañana de tiendas juntas: tocamos los tejidos, comparamos tamaños y compras con la seguridad de acertar.',
+    d: 'Preparo la lista y vamos de tiendas juntas una mañana. Compras con la seguridad de acertar.',
     donde: 'Provincia de Barcelona',
     foto: '/asesoria/compras.webp',
     alt: 'Estantería de madera con cerámicas artesanas en tonos arena',
@@ -35,7 +35,7 @@ const modalidades = [
     sub: 'Sin preocupaciones para ti',
     precio: '290 €',
     nota: 'por estancia, o el 15 % de la compra · IVA incluido',
-    d: 'Compro por ti, lo recibo y lo coloco en tu casa, con el estilismo final incluido. Tú solo abres la puerta.',
+    d: 'Compro, recibo y coloco todo en tu casa. Tú solo abres la puerta.',
     donde: 'Provincia de Barcelona',
     foto: '/asesoria/lo-hago-yo.webp',
     alt: 'Dormitorio luminoso con cortina translúcida, lino y madera clara',
@@ -43,18 +43,18 @@ const modalidades = [
 ];
 
 const pasos = [
-  ['Me escribes', 'Me cuentas qué estancia quieres cambiar y qué te gustaría sentir en ella.'],
-  ['Fotos y medidas', 'Te paso una pequeña guía para hacer las fotos y tomar las medidas justas.'],
-  ['Moodboard y lista', 'Preparo tu paleta de texturas y una lista de compra con enlaces, en dos o tres niveles de precio.'],
-  ['Videollamada', 'Lo repasamos juntas, resuelvo tus dudas y ajustamos lo que haga falta.'],
+  ['Me escribes', 'Me cuentas qué quieres cambiar.'],
+  ['Fotos y medidas', 'Te explico cómo hacerlas.'],
+  ['Tu lista', 'Recibes el moodboard y la lista con enlaces.'],
+  ['Videollamada', 'Lo repasamos juntas y resuelvo tus dudas.'],
 ];
 
 const preguntas = [
-  ['¿Y si no sé cuál es mi estilo?', 'Es lo más habitual, y es justo mi trabajo. Partimos de cómo vives tu casa, de lo que ya tienes y de un par de imágenes que te gusten; con eso encuentro una línea coherente para ti.'],
-  ['¿Qué incluye exactamente?', 'Textiles y decoración: cortinas, ropa de cama, cojines, plaids, alfombras, cerámica, iluminación y arte. No incluye obras ni mobiliario a medida; para eso está el servicio de decoración.'],
-  ['¿Los productos van incluidos en el precio?', 'No. El precio es el de mi trabajo, con IVA incluido. Los productos los pagas tú directamente en cada tienda, o yo por ti en la modalidad «Lo hago yo».'],
-  ['¿En qué tiendas compramos?', 'En las que encajen con tu casa y tu presupuesto. No trabajo para ninguna marca: por eso la lista incluye opciones en dos o tres niveles de precio.'],
-  ['¿Funciona igual online?', 'Sí. Con buenas fotos, medidas y una videollamada puedo ayudarte estés donde estés. Si estás en la provincia de Barcelona, también podemos vernos en persona.'],
+  ['¿Y si no sé cuál es mi estilo?', 'Es lo más habitual. Lo encontramos juntas a partir de lo que ya tienes y de lo que te gusta.'],
+  ['¿Qué incluye?', 'Textiles y decoración: cortinas, ropa de cama, cojines, alfombras, cerámica, luz y arte. No incluye obras ni muebles a medida.'],
+  ['¿Los productos van incluidos en el precio?', 'No. Pagas mi trabajo (IVA incluido) y los productos aparte, en cada tienda.'],
+  ['¿En qué tiendas compramos?', 'En las que encajen con tu casa y tu presupuesto. No trabajo para ninguna marca.'],
+  ['¿Funciona igual online?', 'Sí. Con fotos, medidas y una videollamada te ayudo estés donde estés.'],
 ];
 
 const servicio = {
@@ -97,9 +97,8 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
       </figure>
       <div class="cab-texto">
         <a href="/#servicios" class="volver">← Servicios</a>
-        <p class="eyebrow">Servicio Nº 01</p>
         <h1>Asesoría &amp; <em>Personal Shopper</em></h1>
-        <p class="sub">Textiles y decoración para tu casa, elegidos con criterio. Sin errores caros y sin perder tardes en tiendas.</p>
+        <p class="sub">Te ayudo a elegir qué comprar para tu casa, sin errores caros.</p>
         <p class="lista-cosas">Cortinas · ropa de cama · cojines · alfombras · cerámica · luz · arte</p>
         <div class="acciones">
           <a class="boton lleno" href={reservar('online')} {...(site.reserva ? { target: '_blank', rel: 'noopener' } : {})}>Reservar asesoría online</a>
@@ -128,7 +127,7 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
           </article>
         ))}
       </div>
-      <p class="aviso">Precios para particulares, con IVA incluido. Los productos se pagan aparte, directamente en cada tienda.</p>
+      <p class="aviso">IVA incluido. Los productos se pagan aparte.</p>
     </section>
 
     <section class="proceso">
@@ -162,7 +161,7 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
       <h2>Empecemos por <em>tu casa</em></h2>
       {site.reserva ? (
         <>
-          <p class="reserva-sub">Elige día y hora para tu asesoría online. Si prefieres otra modalidad o tienes dudas, reserva una primera llamada gratuita o escríbeme aquí abajo.</p>
+          <p class="reserva-sub">Elige día y hora, o escríbeme si tienes dudas.</p>
           <div class="acciones centro">
             <a class="boton lleno" href={site.reserva} target="_blank" rel="noopener">Elegir día y hora</a>
             {site.llamada && <a class="enlace" href={site.llamada} target="_blank" rel="noopener">Primera llamada gratuita · 20 min</a>}
@@ -170,7 +169,7 @@ const reservar = (clave) => (clave === 'online' && site.reserva ? site.reserva :
           <div class="separa"></div>
         </>
       ) : (
-        <p class="reserva-sub">Cuéntame qué estancia quieres cambiar y te respondo con fecha y los siguientes pasos.</p>
+        <p class="reserva-sub">Cuéntame qué quieres cambiar y te respondo.</p>
       )}
       <Formulario servicio="online" id="formulario-reserva" />
     </section>
