@@ -32,6 +32,13 @@ const pasos = [
   ['Transformar', 'Lo llevamos a tu espacio, pieza a pieza, hasta que cada cosa tenga un motivo para estar.'],
 ];
 
+// Tres fotos con enlace, bajo el titular
+const accesos = [
+  ['Proyectos', '#proyectos', '/proyectos/vp/vp-05.webp'],
+  ['Asesoría online', '/asesoria-personal-shopper/', '/asesoria/cabecera.webp'],
+  ['Contacto', '#contacto', '/proyectos/mt/mt-07.webp'],
+];
+
 // Opiniones reales de Google: se editan en src/data/opiniones.js
 import { opiniones } from '../data/opiniones.js';
 
@@ -41,82 +48,69 @@ const whatsappUrl = site.whatsapp
 ---
 <Base>
   <main>
-    <section class="hero">
-      <div class="hero-texto">
-        <h1>
-          <span class="eyebrow">Nº 01 — Decoradora y estilista de interiores en Barcelona</span>
-          Tu casa,<br /><em>en su mejor versión</em>
-        </h1>
-        <p class="sub">Asesoría de decoración y personal shopper, sin obras: online para toda España o en persona en la provincia de Barcelona.</p>
-        <p class="precio-hero">Asesoría online desde 150 € por estancia · Primera llamada gratis</p>
-        <div class="acciones">
-          <a class="boton lleno" href="/asesoria-personal-shopper/">Ver la asesoría</a>
-          {site.llamada ? <a class="enlace" href={site.llamada} target="_blank" rel="noopener">Primera llamada gratuita</a> : <a class="enlace" href="#proyectos">Ver proyectos</a>}
-        </div>
-        <a class="valoracion" href="#opiniones"><span class="estrellas" aria-hidden="true">★★★★★</span> 5,0 en Google · {opiniones.total} opiniones</a>
+    <figure class="portada">
+      <img src="/proyectos/va/va-02.webp" alt="Salón-comedor de obra nueva con sofá claro, mesa redonda y sillas de terciopelo verde botella" width="1800" height="1266" fetchpriority="high" />
+    </figure>
+
+    <section class="lema">
+      <p class="eyebrow">Decoradora y estilista de interiores en Barcelona</p>
+      <h1>Tu casa, en su mejor versión<br /><em>sin obras</em></h1>
+      <p class="sub">Asesoría de decoración y personal shopper: online para toda España o en persona en la provincia de Barcelona.</p>
+      <p class="precio-hero">Asesoría online desde 150 € por estancia · Primera llamada gratis</p>
+      <div class="acciones">
+        {site.llamada ? <a class="boton lleno" href={site.llamada} target="_blank" rel="noopener">Primera llamada gratuita</a> : <a class="boton lleno" href="#contacto">Contacto</a>}
+        <a class="boton" href="/asesoria-personal-shopper/">Ver la asesoría</a>
       </div>
-      <figure class="hero-foto">
-        <img src="/proyectos/vp/vp-07.webp" alt="Salón luminoso con sofá de lino crudo, mesa de roble y una palmera junto a la ventana" width="1400" height="1800" fetchpriority="high" />
-        <figcaption>Proyecto Luz de lino</figcaption>
+      <a class="valoracion" href="#opiniones"><span class="estrellas" aria-hidden="true">★★★★★</span> {opiniones.nota} en Google · {opiniones.total} opiniones</a>
+    </section>
+
+    <nav class="accesos" aria-label="Accesos">
+      {accesos.map(([t, url, foto]) => (
+        <a href={url}>
+          <img src={foto} alt="" loading="lazy" />
+          <span>{t}</span>
+        </a>
+      ))}
+    </nav>
+
+    <section class="banda">
+      <div class="banda-texto">
+        <h2>Decoración de interiores sin obras en Barcelona</h2>
+        <p>Creo interiores coherentes y con carácter, donde cada pieza tiene un motivo para estar.</p>
+        <p>Trabajo con lo que ya tienes: textiles, color, luz y las piezas justas para que tu casa se parezca a ti. Sin obras, sin errores caros y con una lista clara de lo que necesitas.</p>
+        <p>Diez años en decoración y estilismo de espacios, y quince antes en el sector textil. Por eso miro el detalle: el tejido, la textura y la luz.</p>
+        <a class="boton lleno" href="#proyectos">Ver proyectos</a>
+      </div>
+      <figure class="banda-foto">
+        <img src="/proyectos/mt/mt-02.webp" alt="Comedor con mesa de madera y sillas de fibra natural junto al ventanal" loading="lazy" />
       </figure>
     </section>
 
-    <section class="intro">
-      <p class="cita">
-        Creo interiores coherentes y con carácter, donde cada pieza tiene <em>un motivo para estar</em>.
-      </p>
-      <p class="firma">— Marta</p>
-    </section>
-
     <section id="proyectos" class="proyectos">
-      <div class="seccion-cab">
-        <h2>Proyectos</h2>
-        <span class="contador">{String(proyectos.length).padStart(2, '0')}</span>
-      </div>
+      <h2 class="titulo-centro">Proyectos</h2>
       <div class="rejilla">
-        {proyectos.map((p, i) => (
+        {proyectos.map((p) => (
           <a href={`/proyectos/${p.slug}/`} class="tarjeta">
             <div class="foto">
               <img src={p.portadaHome} width="960" height="720" alt={`${p.titulo} — proyecto de decoración de interiores`} loading="lazy" />
             </div>
             <div class="tarjeta-pie">
-              <span class="numero">Nº {String(i + 1).padStart(2, '0')}</span>
+              <h3>{p.titulo}</h3>
               <div class="paleta" aria-hidden="true">
                 {p.paleta.map(([, hex]) => <span style={`background:${hex}`}></span>)}
               </div>
             </div>
-            <h3>{p.titulo}</h3>
             <p>{p.resumen}</p>
           </a>
         ))}
       </div>
     </section>
 
-    <section id="opiniones" class="opiniones">
-      <div class="seccion-cab">
-        <h2>Lo que dicen</h2>
-        <span class="contador">5,0 ★</span>
-      </div>
-      <div class="opiniones-rejilla">
-        {opiniones.lista.map(([texto, nombre, servicio]) => (
-          <figure class="opinion">
-            <blockquote>«{texto}»</blockquote>
-            <figcaption>{nombre}{servicio && <span> · {servicio}</span>}</figcaption>
-          </figure>
-        ))}
-      </div>
-      {site.google && <a class="enlace" href={site.google} target="_blank" rel="noopener">Ver las {opiniones.total} opiniones en Google</a>}
-    </section>
-
     <section id="servicios" class="servicios">
-      <div class="seccion-cab">
-        <h2>Servicios</h2>
-        <span class="contador">{String(servicios.length).padStart(2, '0')}</span>
-      </div>
+      <h2 class="titulo-centro">Servicios</h2>
       <ol class="indice">
-        {servicios.map((sv, i) => (
+        {servicios.map((sv) => (
           <li>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{sv.url ? <a href={sv.url}>{sv.t}</a> : sv.t}</h3>
             <div class="sv-texto">
               <p>{sv.d}</p>
@@ -133,7 +127,7 @@ const whatsappUrl = site.whatsapp
     </section>
 
     <section class="proceso">
-      <p class="eyebrow">Cómo trabajo</p>
+      <h2 class="titulo-centro">Cómo trabajo</h2>
       <ol>
         {pasos.map(([t, d], i) => (
           <li>
@@ -147,17 +141,28 @@ const whatsappUrl = site.whatsapp
 
     <section id="sobre" class="sobre">
       <figure class="sobre-foto">
-        <img src="/marta.webp" alt="Marta, estilista de interiores" />
-        <figcaption>Marta — estilista de interiores</figcaption>
+        <img src="/marta.webp" alt="Marta, estilista de interiores" loading="lazy" />
       </figure>
-      <div class="sobre-texto">
-        <p class="eyebrow">Sobre mí</p>
+      <div class="sobre-caja">
         <h2>Hola, soy Marta</h2>
-        <p class="entradilla">
-          Diez años en decoración y estilismo de espacios, y quince antes en el sector textil.
-        </p>
-        <p>Por eso miro el detalle: el tejido, la textura y la luz. Cada proyecto empieza escuchando cómo vives tu casa.</p>
+        <p>Diez años en decoración y estilismo de espacios, y quince antes en el sector textil.</p>
+        <p>Por eso miro el detalle: el tejido, la textura y la luz. Cada proyecto empieza escuchando cómo vives tu casa, y termina cuando cada cosa tiene un motivo para estar.</p>
+        <p>Trabajo en la provincia de Barcelona y online para toda España.</p>
       </div>
+    </section>
+
+    <section id="opiniones" class="opiniones">
+      <h2 class="titulo-centro">Lo que dicen</h2>
+      <p class="nota"><span class="estrellas" aria-hidden="true">★★★★★</span> {opiniones.nota} en Google</p>
+      <div class="opiniones-rejilla">
+        {opiniones.lista.map(([texto, nombre, servicio]) => (
+          <figure class="opinion">
+            <blockquote>«{texto}»</blockquote>
+            <figcaption>{nombre}{servicio && <span> · {servicio}</span>}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {site.google && <a class="boton" href={site.google} target="_blank" rel="noopener">Ver las {opiniones.total} opiniones en Google</a>}
     </section>
 
     <section class="guia-banda">
@@ -173,7 +178,6 @@ const whatsappUrl = site.whatsapp
     </section>
 
     <section id="contacto" class="contacto">
-      <p class="eyebrow">Contacto</p>
       <h2>¿Hablamos de <em>tu casa</em>?</h2>
       <p class="contacto-sub">Cuéntame qué espacio quieres cambiar y lo imaginamos juntas.</p>
       <p class="zonas-linea">{site.zona}</p>
@@ -195,210 +199,127 @@ const whatsappUrl = site.whatsapp
 
 <style>
   h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
-  h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.04; font-weight: 300; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; font-weight: 400; }
   em { font-style: italic; }
   figure { margin: 0; }
-  figcaption {
-    margin-top: 0.7rem;
-    font-size: 0.66rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--tinta-suave);
-  }
-  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; }
+  .acciones { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; }
+  .titulo-centro { text-align: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .estrellas { color: var(--salvia); letter-spacing: 0.1em; margin-right: 0.4rem; }
 
-  /* Portada tipo doble página */
-  .hero {
+  /* Foto a todo el ancho */
+  .portada img { width: 100%; height: min(82vh, 56vw); object-fit: cover; object-position: center 55%; }
+
+  /* Lema centrado */
+  .lema { max-width: 900px; margin: 0 auto; padding: clamp(4rem, 9vw, 6.5rem) var(--gutter); text-align: center; }
+  h1 { font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.18; }
+  h1 em { color: var(--salvia); }
+  .sub { margin: 1.6rem auto 1rem; max-width: 40ch; font-family: var(--serif); font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.5; color: var(--tinta-suave); }
+  .precio-hero { margin: 0 0 2.2rem; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; }
+  .valoracion { display: inline-block; margin-top: 1.8rem; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tinta-suave); text-decoration: none; }
+  .valoracion:hover { color: var(--verde); }
+
+  /* Tres accesos con foto */
+  .accesos { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .accesos a { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; text-decoration: none; }
+  .accesos img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+  .accesos a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.38), transparent 45%); }
+  .accesos span { position: absolute; right: 1.4rem; bottom: 1.2rem; z-index: 1; color: #fff; font-size: clamp(0.85rem, 1.4vw, 1.15rem); letter-spacing: 0.08em; text-transform: uppercase; }
+  .accesos a:hover img { transform: scale(1.03); }
+
+  /* Banda arena */
+  .banda {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
-    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
-    max-width: 1500px;
-    margin: 0 auto;
-  }
-  h1 {
-    font-weight: 300;
-    font-size: clamp(3.2rem, 7.4vw, 7rem);
-    line-height: 0.98;
-    letter-spacing: -0.01em;
-  }
-  .sub {
-    margin: 1.8rem 0 2.6rem;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(1.25rem, 2vw, 1.55rem);
-    color: var(--tinta-suave);
-  }
-  .hero-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 45%; }
-  .sub { margin-bottom: 1.2rem; }
-  .precio-hero { margin: 0 0 2.2rem; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tinta); }
-  .valoracion { display: inline-block; margin-top: 1.8rem; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-suave); text-decoration: none; }
-  .valoracion:hover { color: var(--tinta); }
-  .estrellas { color: var(--tinta); letter-spacing: 0.1em; margin-right: 0.4rem; }
-
-  /* Opiniones */
-  .opiniones { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) clamp(5rem, 11vw, 9rem); }
-  .opiniones-rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem); margin-bottom: 3rem; }
-  .opinion blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.25rem, 1.9vw, 1.55rem); line-height: 1.45; }
-  .opinion figcaption span { text-transform: none; letter-spacing: 0.06em; }
-
-  /* Cita */
-  .intro {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: clamp(4rem, 10vw, 8rem) var(--gutter);
-    text-align: center;
-    border-top: 1px solid var(--linea);
-  }
-  .cita {
-    margin: 0;
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    line-height: 1.22;
-  }
-  .firma { margin: 1.6rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--tinta-suave); }
-
-  /* Cabeceras de sección tipo revista */
-  .seccion-cab {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding-bottom: 1.2rem;
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--tinta);
-  }
-  .contador { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--tinta-suave); }
-
-  /* Proyectos */
-  .proyectos { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) clamp(5rem, 11vw, 9rem); }
-  .rejilla {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-  .tarjeta { text-decoration: none; display: block; }
-  .foto { overflow: hidden; aspect-ratio: 4 / 3; background: var(--arena); }
-  .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
-  .tarjeta:hover .foto img { transform: scale(1.025); }
-  .tarjeta-pie { display: flex; justify-content: space-between; align-items: center; margin: 1.1rem 0 0.6rem; }
-  .numero { font-size: 0.68rem; letter-spacing: 0.24em; color: var(--tinta-suave); }
-  .tarjeta h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 400; line-height: 1.1; }
-  .tarjeta p { margin: 0.5rem 0 0; color: var(--tinta-suave); font-size: 0.95rem; max-width: 46ch; }
-
-  .sobre-texto p:not(.eyebrow):not(.entradilla) {
-    color: var(--tinta-suave);
-    max-width: 46ch;
-    margin: 0;
-  }
-
-  /* Servicios como índice */
-  .servicios { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) clamp(5rem, 11vw, 9rem); }
-  .indice { list-style: none; margin: 0; padding: 0; }
-  .indice li {
-    display: grid;
-    grid-template-columns: 4rem 1fr 1.3fr;
-    gap: 1.5rem;
-    align-items: baseline;
-    padding: 1.8rem 0;
-    border-bottom: 1px solid var(--linea);
-  }
-  .num { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--tinta-suave); }
-  .indice h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 300; }
-  .indice p { margin: 0; color: var(--tinta-suave); }
-  .indice li:first-child h3 { font-style: italic; }
-
-  /* Proceso */
-  .proceso {
-    background: var(--papel);
-    padding: clamp(4.5rem, 10vw, 7.5rem) var(--gutter);
-    text-align: center;
-  }
-  .proceso ol {
-    list-style: none;
-    margin: 2.5rem auto 0;
-    padding: 0;
-    max-width: 1100px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(2rem, 5vw, 4.5rem);
-  }
-  .paso-num { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--tinta-suave); }
-  .proceso h3 { font-size: clamp(2rem, 3.2vw, 2.6rem); font-weight: 300; margin: 0.4rem 0 0.8rem; }
-  .proceso p { margin: 0 auto; color: var(--tinta-suave); max-width: 30ch; }
-
-  /* Sobre mí */
-  .sobre {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: clamp(2.5rem, 7vw, 7rem);
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: clamp(5rem, 11vw, 9rem) var(--gutter);
-  }
-  .sobre-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 40% top; }
-  .sobre-texto h2 { margin-bottom: 1.6rem; }
-  .entradilla {
-    margin: 0 0 1.2rem;
-    font-family: var(--serif);
-    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-    line-height: 1.4;
-  }
-
-  /* Contacto */
-  .contacto {
-    text-align: center;
-    padding: clamp(5rem, 11vw, 9rem) var(--gutter);
-    border-top: 1px solid var(--linea);
-  }
-  .contacto h2 { font-size: clamp(2.6rem, 7vw, 5.5rem); }
-  .contacto-sub {
-    margin: 1.4rem 0 2.6rem;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.4rem;
-    color: var(--tinta-suave);
-  }
-  .contacto .acciones { justify-content: center; }
-  .directo { margin-top: clamp(3.5rem, 7vw, 5rem); padding-top: 2.5rem; border-top: 1px solid var(--linea); max-width: 760px; margin-left: auto; margin-right: auto; }
-  .llamada { margin: 0 auto 3rem; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--tinta-suave); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.6rem 1.2rem; }
-  .llamada .enlace { font-family: var(--sans); font-style: normal; color: var(--tinta); }
-  .directo .acciones { gap: 1.2rem 2.2rem; }
-  h1 .eyebrow { display: block; font-family: var(--sans); font-size: 0.68rem; line-height: 1.7; letter-spacing: 0.34em; margin-bottom: 1.1rem; }
-  .indice h3 a { text-decoration: none; }
-  .indice h3 a:hover { font-style: italic; }
-  .mas { display: table; margin-top: 0.9rem; color: var(--tinta); }
-
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-foto { order: -1; }
-    .hero-foto img { aspect-ratio: 4 / 3; object-position: center 70%; }
-  }
-  @media (max-width: 760px) {
-    .rejilla, .opiniones-rejilla { grid-template-columns: 1fr; }
-    .sobre, .guia-banda { grid-template-columns: 1fr; }
-    .guia-portada img { max-width: 240px; margin: 0 auto; }
-    .indice li { grid-template-columns: 2.5rem 1fr; }
-    .indice p, .sv-texto { grid-column: 2; }
-    .proceso ol { grid-template-columns: 1fr; }
-  }
-  .guia-banda {
-    display: grid;
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+    grid-template-columns: 1.2fr 1fr;
     gap: clamp(2.5rem, 6vw, 6rem);
     align-items: center;
-    padding: clamp(4rem, 9vw, 7rem) max(var(--gutter), calc((100% - 1080px) / 2));
-    background: var(--papel);
+    background: var(--arena);
+    margin-top: clamp(4rem, 9vw, 7rem);
+    padding: clamp(4rem, 8vw, 6rem) max(var(--gutter), calc((100% - 1150px) / 2));
   }
-  .guia-portada img { width: 100%; max-width: 320px; margin-left: auto; box-shadow: 0 30px 60px -30px rgba(17, 17, 17, 0.35); transition: transform 0.4s; }
-  .guia-portada:hover img { transform: translateY(-4px); }
-  .guia-texto h2 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.04; }
-  .guia-texto h2 em { font-style: italic; }
-  .guia-texto p:not(.eyebrow) { margin: 1.3rem 0 2.2rem; max-width: 34rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; color: var(--tinta-suave); }
+  .banda-texto h2 { margin-bottom: 1.6rem; }
+  .banda-texto p { margin: 0 0 1.1rem; color: var(--tinta); max-width: 52ch; }
+  .banda-texto .boton { margin-top: 1.2rem; }
+  .banda-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+  /* Proyectos */
+  .proyectos { max-width: 1320px; margin: 0 auto; padding: clamp(5rem, 10vw, 8rem) var(--gutter); }
+  .rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 4vw, 3.5rem); }
+  .tarjeta { text-decoration: none; display: block; }
+  .foto { overflow: hidden; aspect-ratio: 4 / 3; background: var(--papel); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+  .tarjeta:hover .foto img { transform: scale(1.025); }
+  .tarjeta-pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.1rem 0 0.4rem; }
+  .tarjeta h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.1; color: var(--verde); }
+  .tarjeta p { margin: 0; color: var(--tinta-suave); font-size: 0.95rem; max-width: 46ch; }
+
+  /* Servicios */
+  .servicios { max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter) clamp(5rem, 10vw, 8rem); }
+  .indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
+  .indice > li { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: baseline; padding: 2rem 0; border-bottom: 1px solid var(--linea); }
+  .indice h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); color: var(--verde); }
+  .indice h3 a { text-decoration: none; }
+  .indice h3 a:hover { color: var(--salvia); }
+  .indice p { margin: 0; color: var(--tinta-suave); }
   .modalidades { list-style: none; margin: 1.1rem 0 1.3rem; padding: 0; max-width: 30rem; }
   .modalidades li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--linea); font-family: var(--serif); font-size: 1.15rem; }
   .modalidades .pr { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tinta-suave); }
+  .mas { display: table; margin-top: 0.9rem; color: var(--verde); }
+
+  /* Proceso */
+  .proceso { background: var(--papel); padding: clamp(4.5rem, 9vw, 7rem) var(--gutter); text-align: center; }
+  .proceso ol { list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  .paso-num { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--salvia); }
+  .proceso h3 { font-size: clamp(1.8rem, 3vw, 2.3rem); color: var(--verde); margin: 0.3rem 0 0.8rem; }
+  .proceso p { margin: 0 auto; color: var(--tinta-suave); max-width: 30ch; }
+
+  /* Sobre mí: foto y caja superpuesta */
+  .sobre { position: relative; display: grid; grid-template-columns: 0.8fr 1.2fr; align-items: center; max-width: 1200px; margin: 0 auto; padding: clamp(5rem, 10vw, 8rem) var(--gutter); }
+  .sobre-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .sobre-caja { margin-left: -12%; position: relative; background: var(--papel); padding: clamp(2rem, 4vw, 3.5rem); }
+  .sobre-caja h2 { margin-bottom: 1.4rem; }
+  .sobre-caja p { margin: 0 0 1rem; }
+  .sobre-caja p:last-child { margin: 0; color: var(--tinta-suave); }
+
+  /* Opiniones */
+  .opiniones { background: var(--arena); padding: clamp(5rem, 10vw, 7.5rem) max(var(--gutter), calc((100% - 1150px) / 2)); text-align: center; }
+  .opiniones .titulo-centro { margin-bottom: 0.6rem; }
+  .nota { margin: 0 0 clamp(2.5rem, 5vw, 3.5rem); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .opiniones-rejilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 4vw, 3rem); margin-bottom: 3rem; text-align: left; }
+  .opinion { background: #fff; padding: clamp(1.6rem, 3vw, 2.4rem); }
+  .opinion blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.45; }
+  .opinion figcaption { margin-top: 0.9rem; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--tinta-suave); }
+  .opinion figcaption span { text-transform: none; letter-spacing: 0.06em; }
+
+  /* Guía */
+  .guia-banda { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; padding: clamp(4.5rem, 9vw, 7rem) max(var(--gutter), calc((100% - 1080px) / 2)); }
+  .guia-portada img { width: 100%; max-width: 320px; margin-left: auto; box-shadow: 0 30px 60px -30px rgba(17, 17, 17, 0.35); transition: transform 0.4s; }
+  .guia-portada:hover img { transform: translateY(-4px); }
+  .guia-texto h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.08; }
+  .guia-texto p:not(.eyebrow) { margin: 1.3rem 0 2.2rem; max-width: 34rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; color: var(--tinta-suave); }
+
+  /* Contacto */
+  .contacto { text-align: center; padding: clamp(5rem, 10vw, 8rem) var(--gutter); border-top: 1px solid var(--linea); }
+  .contacto h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
+  .contacto-sub { margin: 1.2rem 0 2rem; font-family: var(--serif); font-style: italic; font-size: 1.4rem; color: var(--tinta-suave); }
   .zonas-linea { margin: 0 0 2.5rem; font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--tinta-suave); }
+  .llamada { margin: 0 auto 3rem; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--tinta-suave); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.6rem 1.2rem; }
+  .llamada .enlace { font-family: var(--sans); font-style: normal; color: var(--verde); }
+  .directo { margin: clamp(3.5rem, 7vw, 5rem) auto 0; padding-top: 2.5rem; border-top: 1px solid var(--linea); max-width: 760px; }
+  .directo .acciones { gap: 1.2rem 2.2rem; }
+
+  @media (max-width: 900px) {
+    .banda, .sobre { grid-template-columns: 1fr; }
+    .banda-foto { order: -1; }
+    .banda-foto img { aspect-ratio: 4 / 3; }
+    .sobre-caja { margin: -3rem 1.2rem 0; }
+    .sobre-foto img { aspect-ratio: 1; }
+  }
+  @media (max-width: 760px) {
+    .portada img { height: 62vh; }
+    .accesos { grid-template-columns: 1fr; }
+    .accesos a { aspect-ratio: 16 / 9; }
+    .rejilla, .opiniones-rejilla, .proceso ol, .guia-banda { grid-template-columns: 1fr; }
+    .indice > li { grid-template-columns: 1fr; gap: 0.8rem; }
+    .guia-portada img { max-width: 240px; margin: 0 auto; }
+  }
 </style>
